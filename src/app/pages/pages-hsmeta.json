@@ -1,0 +1,7 @@
+{
+  "uid": "dev_playground_2026_page",
+  "type": "page",
+  "config": {
+    "entrypoint": "/app/pages/Pages.tsx"
+  }
+}
