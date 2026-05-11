@@ -3,12 +3,16 @@ import {
   Flex,
   Text,
   useExtensionContext,
+  Image,
+  Tile,
+  Box,
 } from '@hubspot/ui-extensions';
 import {
   PageBreadcrumbs,
   PageLink,
   PageTitle,
 } from '@hubspot/ui-extensions/pages';
+import ashKetchum from './Ash-ketchum.png';
 
 export const HomePage = () => {
   const { user } = useExtensionContext<'pages'>();
@@ -28,10 +32,22 @@ export const HomePage = () => {
         navigation, and serverless functions. Use the links below to
         explore.
       </Text>
+      <Flex direction="row"gap="sm"> 
+        <Box alignSelf="start">  
+          <Tile>
+            <Image
+              src={ashKetchum}
+              alt="Pokédex"
+              width={300}
+              height={500}
+            />
+          </Tile>
+        </Box>
+      </Flex>
 
       <Flex direction="column" gap="sm">
-        <PageLink to="/pokedex">Pokédex</PageLink>
-        <PageLink to="/docs">Documentation</PageLink>
+        <PageLink to="/pokedex">Access the Pokédex</PageLink>
+        <PageLink to="/docs">App Documentation</PageLink>
       </Flex>
     </>
   );
