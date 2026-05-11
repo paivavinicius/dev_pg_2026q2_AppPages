@@ -175,6 +175,10 @@ IMPORTANT: IF THE 'HubSpotDev' MCP SERVER IS INSTALLED USE THE TOOLS BEFORE TRYI
 - `hs test-account delete` - Delete a test account
 - `hs test-account import-data` - Import test data
 
+## Git
+
+- Do not add a `Co-Authored-By: Claude` trailer (or any Claude/Anthropic co-author trailer) when creating commits in this repo.
+
 ## General
 - Follow existing patterns in the codebase
 - Use proper component structure based on component `type` in the `-hsmeta.json` file

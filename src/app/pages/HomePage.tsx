@@ -14,14 +14,14 @@ import {
   PageLink,
   PageTitle,
 } from '@hubspot/ui-extensions/pages';
-import POKEMON_OPTIONS from './pokemon.json';
+import POKEMON_OPTIONS from './pokemon.json';  // Added Pokemon options for the dropdown select.
 import { EvolutionChain, type PokemonStats } from './EvolutionChain.tsx';
 
 // `uid` of the serverless function defined in
 // `../functions/private-function-hsmeta.json`.
 const FUNCTION_UID = 'dev_playground_2026_app_function';
 
-// Shape of the response returned by the serverless function.
+// Type for response returned by the serverless function.
 type PokemonResult = {
   stages: string[];
   stats: PokemonStats;
@@ -33,7 +33,7 @@ export const HomePage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Fetch the evolution chain and stats for the given Pokémon.
+  // Fetch the stats for the given Pokémon using hubspot.serverless.
   const loadPokemon = async (name: string) => {
     setLoading(true);
     setError(null);
@@ -68,7 +68,7 @@ export const HomePage = () => {
 
   return (
     <>
-      {/* PageBreadcrumbs marks this page's place in the app's nav hierarchy. */}
+      {/* PageBreadcrumbs marks this page's place in the app's navigation. */}
       <PageBreadcrumbs>
         <PageBreadcrumbs.Current>Home</PageBreadcrumbs.Current>
       </PageBreadcrumbs>
