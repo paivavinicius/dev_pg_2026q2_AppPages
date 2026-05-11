@@ -42,7 +42,7 @@ export const HomePage = () => {
             <Image
               src={ashKetchum}
               alt="Ash Ketchum"
-              width={400}
+              width={300}
               height={600}
             />
           </Tile>
@@ -59,14 +59,33 @@ export const HomePage = () => {
                   <Image
                     src={pokedex}
                     alt="Pokédex"
-                    width={180}
-                    height={150}
+                    width={250}
+                    height={200}
                   />
               </PageLink>
             </Tile>
           </Box>
 
-          <Box alignSelf='center'>
+          <Box alignSelf={"center"}>
+            <PageLink to="/documentation">            
+              <Heading>App Documentation</Heading>
+            </PageLink>
+
+            <Spacer />
+            
+            <Tile compact={true}>
+              <PageLink to="/documentation">            
+                  <Image
+                    src={pokemon_reading}
+                    alt="Pokemon Reading"
+                    width={250}
+                    height={200}
+                  />
+              </PageLink>
+            </Tile>
+          </Box>
+
+          <Box alignSelf={"center"}>
             <PageLink to="/documentation">            
               <Heading>App Documentation</Heading>
             </PageLink>
