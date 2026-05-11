@@ -5,6 +5,7 @@ import {
   PageRoutes,
 } from '@hubspot/ui-extensions/pages';
 import { HomePage } from './HomePage';
+import { PokedexPage } from './PokedexPage';
 import { DocsPage } from './DocsPage';
 
 const PageLayout = ({ children }) => {
@@ -33,6 +34,7 @@ const PageLayout = ({ children }) => {
 const PageRouter = createPageRouter(
   <PageRoutes layoutComponent={PageLayout}>
     <PageRoutes.IndexRoute component={HomePage} />
+    <PageRoutes.Route path="/pokedex" component={PokedexPage} />
     <PageRoutes.Route path="/docs" component={DocsPage} />
   </PageRoutes>,
 );
