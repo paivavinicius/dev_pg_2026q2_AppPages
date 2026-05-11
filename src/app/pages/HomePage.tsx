@@ -6,13 +6,18 @@ import {
   Image,
   Tile,
   Box,
+  Heading,
+  Spacer,
+  Icon,
 } from '@hubspot/ui-extensions';
 import {
   PageBreadcrumbs,
   PageLink,
   PageTitle,
 } from '@hubspot/ui-extensions/pages';
-import ashKetchum from './Ash-ketchum.png';
+import ashKetchum from './Images/Ash-ketchum.png';
+import pokedex from './Images/pokedex.png';
+import pokemon_reading from './Images/pokemon-reading.png';
 
 export const HomePage = () => {
   const { user } = useExtensionContext<'pages'>();
@@ -32,22 +37,55 @@ export const HomePage = () => {
         navigation, and serverless functions. Use the links below to
         explore.
       </Text>
-      <Flex direction="row"gap="sm"> 
-        <Box alignSelf="start">  
+      <Flex direction="column" gap="sm" justify="center" align="center"> 
           <Tile>
             <Image
               src={ashKetchum}
-              alt="Pokédex"
-              width={300}
-              height={500}
+              alt="Ash Ketchum"
+              width={400}
+              height={600}
             />
           </Tile>
-        </Box>
-      </Flex>
+        <Flex direction="row" align="stretch" gap="lg">
+          <Box alignSelf='center'>
+            <PageLink to="/pokedex">            
+              <Heading>Access The Pokédex</Heading>
+            </PageLink>
 
-      <Flex direction="column" gap="sm">
-        <PageLink to="/pokedex">Access the Pokédex</PageLink>
-        <PageLink to="/docs">App Documentation</PageLink>
+            <Spacer />
+            
+            <Tile compact={true}>
+              <PageLink to="/pokedex">            
+                  <Image
+                    src={pokedex}
+                    alt="Pokédex"
+                    width={180}
+                    height={150}
+                  />
+              </PageLink>
+            </Tile>
+          </Box>
+
+          <Box alignSelf='center'>
+            <PageLink to="/documentation">            
+              <Heading>App Documentation</Heading>
+            </PageLink>
+
+            <Spacer />
+            
+            <Tile compact={true}>
+              <PageLink to="/documentation">            
+                  <Image
+                    src={pokemon_reading}
+                    alt="Pokemon Reading"
+                    width={250}
+                    height={200}
+                  />
+              </PageLink>
+            </Tile>
+          </Box>
+
+        </Flex>
       </Flex>
     </>
   );
