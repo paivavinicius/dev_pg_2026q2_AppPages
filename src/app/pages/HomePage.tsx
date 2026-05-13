@@ -5,6 +5,7 @@ import {
   Text,
   useExtensionContext,
   Image,
+  Illustration,
   Tile,
   Box,
   Heading,
@@ -18,7 +19,6 @@ import {
 } from '@hubspot/ui-extensions/pages';
 import ashKetchum from './Images/Ash-ketchum.png';
 import pokedex from './Images/pokedex.png';
-import pokemon_reading from './Images/pokemon-reading.png';
 
 export const HomePage = () => {
   const { user } = useExtensionContext<'pages'>();
@@ -76,12 +76,12 @@ export const HomePage = () => {
 
             <Tile compact={true}>
               <PageLink to="/catalogue">
-                  <Image
-                    src={pokemon_reading}
-                    alt="Pokemon Reading"
-                    width={250}
-                    height={200}
-                  />
+                <Illustration
+                  name="multipleObjects"
+                  alt="Pokemon list placeholder"
+                  width={250}
+                  height={200}
+                />
               </PageLink>
             </Tile>
           </Box>
@@ -95,12 +95,12 @@ export const HomePage = () => {
 
             <Tile compact={true}>
               <PageLink to="/docs">
-                  <Image
-                    src={pokemon_reading}
-                    alt="Pokemon Reading"
-                    width={250}
-                    height={200}
-                  />
+                <Illustration
+                  name="api"
+                  alt="Documentation placeholder"
+                  width={250}
+                  height={200}
+                />
               </PageLink>
             </Tile>
           </Box>
