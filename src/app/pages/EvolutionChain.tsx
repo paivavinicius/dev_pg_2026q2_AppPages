@@ -11,6 +11,7 @@ import {
   Text,
   Tile,
 } from '@hubspot/ui-extensions';
+import { PageLink } from '@hubspot/ui-extensions/pages';
 
 // Artwork host. Image URLs must also be allowlisted in
 // `permittedUrls.img` of `../app-hsmeta.json`.
@@ -85,6 +86,9 @@ const EvolutionStage = ({
       <Text>{capitalize(name)}</Text>
     )}
     {stats && <StatsTable stats={stats} />}
+    {isSelected && (
+      <PageLink to={`/pokedex/${name}`}>View details</PageLink>
+    )}
   </Flex>
 );
 

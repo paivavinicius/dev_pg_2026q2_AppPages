@@ -1,4 +1,5 @@
 import {
+  AutoGrid,
   Divider,
   Flex,
   Text,
@@ -46,7 +47,7 @@ export const HomePage = () => {
               height={600}
             />
           </Tile>
-        <Flex direction="row" align="stretch" gap="lg">
+        <AutoGrid columnWidth={280} gap="lg" flexible>
           <Box alignSelf='center'>
             <PageLink to="/pokedex">            
               <Heading>Access The Pokédex</Heading>
@@ -67,14 +68,14 @@ export const HomePage = () => {
           </Box>
 
           <Box alignSelf={"center"}>
-            <PageLink to="/documentation">            
-              <Heading>App Documentation</Heading>
+            <PageLink to="/catalogue">
+              <Heading>Pokemon List</Heading>
             </PageLink>
 
             <Spacer />
-            
+
             <Tile compact={true}>
-              <PageLink to="/documentation">            
+              <PageLink to="/catalogue">
                   <Image
                     src={pokemon_reading}
                     alt="Pokemon Reading"
@@ -86,14 +87,14 @@ export const HomePage = () => {
           </Box>
 
           <Box alignSelf={"center"}>
-            <PageLink to="/documentation">            
+            <PageLink to="/docs">
               <Heading>App Documentation</Heading>
             </PageLink>
 
             <Spacer />
-            
+
             <Tile compact={true}>
-              <PageLink to="/documentation">            
+              <PageLink to="/docs">
                   <Image
                     src={pokemon_reading}
                     alt="Pokemon Reading"
@@ -104,7 +105,7 @@ export const HomePage = () => {
             </Tile>
           </Box>
 
-        </Flex>
+        </AutoGrid>
       </Flex>
     </>
   );
