@@ -8,6 +8,7 @@ import { HomePage } from './HomePage';
 import { PokedexPage } from './PokedexPage';
 import { PokemonDetailPage } from './PokemonDetailPage.tsx';
 import { CataloguePage } from './CataloguePage.tsx';
+import { TrainerGuidePage } from './TrainerGuidePage.tsx';
 import { DocsPage } from './DocsPage';
 
 const PageLayout = ({ children }) => {
@@ -39,6 +40,7 @@ const PageRouter = createPageRouter(
     <PageRoutes.Route path="/pokedex" component={PokedexPage} />
     <PageRoutes.Route path="/pokedex/:name" component={PokemonDetailPage} />
     <PageRoutes.Route path="/catalogue" component={CataloguePage} />
+    <PageRoutes.Route path="/trainer-guide" component={TrainerGuidePage} />
     <PageRoutes.Route path="/docs" component={DocsPage} />
   </PageRoutes>,
 );
