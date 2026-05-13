@@ -19,6 +19,9 @@ import {
 } from '@hubspot/ui-extensions/pages';
 import ashKetchum from './Images/Ash-ketchum.png';
 import pokedex from './Images/pokedex.png';
+import pokemon_reading from './Images/pokemon-reading.png';
+import pokemon_catalogue from './Images/pokemon-catalogue.png';
+import pokemon_trainer from './Images/pokemon-trainer.png';
 
 export const HomePage = () => {
   const { user } = useExtensionContext<'pages'>();
@@ -47,7 +50,7 @@ export const HomePage = () => {
               height={600}
             />
           </Tile>
-        <AutoGrid columnWidth={280} gap="lg" flexible>
+        <Flex direction="row" gap="md" align="stretch" justify="center">
           <Box alignSelf='center'>
             <PageLink to="/pokedex">            
               <Heading>Access The Pokédex</Heading>
@@ -68,6 +71,25 @@ export const HomePage = () => {
           </Box>
 
           <Box alignSelf={"center"}>
+            <PageLink to="/trainer-guide">
+              <Heading>Trainer Guide</Heading>
+            </PageLink>
+
+            <Spacer />
+
+            <Tile compact={true}>
+              <PageLink to="/trainer-guide">
+                <Image
+                    src={pokemon_trainer}
+                    alt="Pokemon Trainer Guide"
+                    width={250}
+                    height={200}
+                  />
+              </PageLink>
+            </Tile>
+          </Box>
+
+          <Box alignSelf={"center"}>
             <PageLink to="/catalogue">
               <Heading>Pokemon List</Heading>
             </PageLink>
@@ -76,12 +98,12 @@ export const HomePage = () => {
 
             <Tile compact={true}>
               <PageLink to="/catalogue">
-                <Illustration
-                  name="multipleObjects"
-                  alt="Pokemon list placeholder"
-                  width={250}
-                  height={200}
-                />
+                <Image
+                    src={pokemon_catalogue}
+                    alt="Pokemon Catalogue"
+                    width={250}
+                    height={200}
+                  />
               </PageLink>
             </Tile>
           </Box>
@@ -95,17 +117,16 @@ export const HomePage = () => {
 
             <Tile compact={true}>
               <PageLink to="/docs">
-                <Illustration
-                  name="api"
-                  alt="Documentation placeholder"
-                  width={250}
-                  height={200}
-                />
+                <Image
+                    src={pokemon_reading}
+                    alt="Pokemon Reading"
+                    width={250}
+                    height={200}
+                  />
               </PageLink>
             </Tile>
           </Box>
-
-        </AutoGrid>
+        </Flex>
       </Flex>
     </>
   );
