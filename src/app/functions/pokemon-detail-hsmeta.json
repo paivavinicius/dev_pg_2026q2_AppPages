@@ -1,0 +1,8 @@
+{
+  "uid": "dev_playground_2026_app_pokemon_detail",
+  "type": "app-function",
+  "config": {
+    "entrypoint": "/app/functions/PokemonDetail.js",
+    "secretKeys": []
+  }
+}
