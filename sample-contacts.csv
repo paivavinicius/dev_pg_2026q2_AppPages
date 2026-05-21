@@ -1,0 +1,102 @@
+First Name,Last Name,Email,Job Title,Lead Status,Demo Contact,Role
+Harry,Potter,harry.potter@hogwarts.edu,CEO,CONNECTED,true,The Boy Who Lived
+Hermione,Granger,hermione.granger@hogwarts.edu,Marketing Director,IN_PROGRESS,true,Brightest Witch of Her Age
+Ron,Weasley,ron.weasley@ministry.magic,Account Executive,OPEN,true,Auror
+Albus,Dumbledore,albus.dumbledore@hogwarts.edu,Founder,CONNECTED,true,Headmaster of Hogwarts
+Severus,Snape,severus.snape@hogwarts.edu,Senior Software Engineer,BAD_TIMING,true,Potions Master
+Minerva,McGonagall,minerva.mcgonagall@hogwarts.edu,VP of People Operations,CONNECTED,true,Deputy Headmistress
+Rubeus,Hagrid,rubeus.hagrid@hogwarts.edu,Customer Success Manager,OPEN,true,Keeper of Keys and Grounds
+Sirius,Black,sirius.black@order.phoenix,Sales Director,OPEN_DEAL,true,Animagus
+Remus,Lupin,remus.lupin@order.phoenix,HR Recruiter,IN_PROGRESS,true,Defense Professor
+Draco,Malfoy,draco.malfoy@malfoymanor.uk,Brand Marketing Lead,ATTEMPTED_TO_CONTACT,true,Slytherin Prefect
+Luna,Lovegood,luna.lovegood@quibbler.uk,UX Designer,NEW,true,Ravenclaw Dreamer
+Neville,Longbottom,neville.longbottom@hogwarts.edu,DevOps Engineer,IN_PROGRESS,true,Herbology Professor
+Ginny,Weasley,ginny.weasley@hollyhead.qb,SDR,NEW,true,Quidditch Chaser
+Fred,Weasley,fred.weasley@wwwjokes.uk,Creative Director,OPEN_DEAL,true,Joke Shop Co-Owner
+George,Weasley,george.weasley@wwwjokes.uk,Creative Lead,OPEN_DEAL,true,Joke Shop Co-Owner
+Cedric,Diggory,cedric.diggory@hogwarts.edu,Account Executive,UNQUALIFIED,true,Hufflepuff Champion
+Cho,Chang,cho.chang@hogwarts.edu,Content Marketing Manager,OPEN,true,Ravenclaw Seeker
+Dean,Thomas,dean.thomas@hogwarts.edu,UI Designer,NEW,true,Gryffindor Chaser
+Seamus,Finnigan,seamus.finnigan@hogwarts.edu,Software Engineer,OPEN,true,Gryffindor Student
+Lavender,Brown,lavender.brown@hogwarts.edu,Brand Manager,BAD_TIMING,true,Divination Student
+Padma,Patil,padma.patil@hogwarts.edu,Growth Marketing Manager,OPEN,true,Ravenclaw Prefect
+Parvati,Patil,parvati.patil@hogwarts.edu,Brand Lead,NEW,true,Gryffindor Student
+Lily,Potter,lily.potter@order.phoenix,VP of People,CONNECTED,true,Charms Prodigy
+James,Potter,james.potter@order.phoenix,Sales Director,CONNECTED,true,Marauder
+Bellatrix,Lestrange,bellatrix.lestrange@azkaban.uk,Account Executive,UNQUALIFIED,true,Death Eater
+Tom,Riddle,tom.riddle@horcrux.dark,Founder,UNQUALIFIED,true,Dark Lord
+Nymphadora,Tonks,nymphadora.tonks@auror.gov,UI Designer,IN_PROGRESS,true,Metamorphmagus Auror
+Kingsley,Shacklebolt,kingsley.shacklebolt@ministry.magic,President,CONNECTED,true,Minister for Magic
+Arthur,Weasley,arthur.weasley@ministry.magic,Engineering Manager,OPEN,true,Muggle Artifacts Tinkerer
+Molly,Weasley,molly.weasley@theburrow.uk,HR Director,CONNECTED,true,Weasley Matriarch
+Bill,Weasley,bill.weasley@gringotts.bank,Finance Analyst,OPEN_DEAL,true,Curse Breaker
+Charlie,Weasley,charlie.weasley@dragons.ro,Site Reliability Engineer,IN_PROGRESS,true,Dragon Tamer
+Percy,Weasley,percy.weasley@ministry.magic,Controller,OPEN,true,Ministry Official
+Fleur,Delacour,fleur.delacour@beauxbatons.fr,Brand Marketing Manager,OPEN_DEAL,true,Triwizard Champion
+Viktor,Krum,viktor.krum@durmstrang.bg,Account Executive,NEW,true,Quidditch Star
+Cornelius,Fudge,cornelius.fudge@ministry.magic,President,BAD_TIMING,true,Former Minister for Magic
+Dolores,Umbridge,dolores.umbridge@ministry.magic,Controller,UNQUALIFIED,true,Senior Undersecretary
+Horace,Slughorn,horace.slughorn@hogwarts.edu,Founder,OPEN,true,Potions Professor
+Filius,Flitwick,filius.flitwick@hogwarts.edu,Software Architect,IN_PROGRESS,true,Charms Master
+Pomona,Sprout,pomona.sprout@hogwarts.edu,Talent Acquisition Lead,OPEN,true,Herbology Professor
+Argus,Filch,argus.filch@hogwarts.edu,Customer Service Rep,BAD_TIMING,true,Caretaker
+Poppy,Pomfrey,poppy.pomfrey@hogwarts.edu,Customer Success Lead,CONNECTED,true,Healer
+Gilderoy,Lockhart,gilderoy.lockhart@stmungos.uk,Brand Marketing Director,UNQUALIFIED,true,Memoirist
+Alastor,Moody,alastor.moody@auror.gov,DevOps Engineer,ATTEMPTED_TO_CONTACT,true,Retired Auror
+Xenophilius,Lovegood,xeno.lovegood@quibbler.uk,Content Marketing Manager,BAD_TIMING,true,Editor-in-Chief
+Aberforth,Dumbledore,aberforth.dumbledore@hogsmeade.uk,Owner,OPEN,true,Tavern Keeper
+Newt,Scamander,newt.scamander@magizoo.uk,Software Developer,IN_PROGRESS,true,Magizoologist
+Olympe,Maxime,olympe.maxime@beauxbatons.fr,Founder,OPEN,true,Headmistress
+Igor,Karkaroff,igor.karkaroff@durmstrang.bg,Founder,UNQUALIFIED,true,Headmaster
+Lucius,Malfoy,lucius.malfoy@malfoymanor.uk,President,ATTEMPTED_TO_CONTACT,true,Board Governor
+Frodo,Baggins,frodo.baggins@shire.me,Account Executive,IN_PROGRESS,true,Ring-bearer
+Samwise,Gamgee,sam.gamgee@shire.me,Customer Success Manager,CONNECTED,true,Loyal Gardener
+Gandalf,Grey,gandalf.grey@istari.me,Founder,CONNECTED,true,Wizard of the West
+Aragorn,Elessar,aragorn.elessar@gondor.me,President,OPEN_DEAL,true,King of Gondor
+Legolas,Greenleaf,legolas.greenleaf@mirkwood.me,UX Designer,OPEN,true,Elven Prince
+Gimli,Gloin,gimli.gloin@erebor.me,Engineering Manager,OPEN,true,Dwarven Warrior
+Boromir,Denethor,boromir.denethor@gondor.me,Sales Director,BAD_TIMING,true,Steward's Son
+Saruman,White,saruman.white@isengard.me,Founder,UNQUALIFIED,true,Fallen Wizard
+Galadriel,Celeborn,galadriel.celeborn@lothlorien.me,VP of Marketing,CONNECTED,true,Lady of Lorien
+Elrond,Halfelven,elrond.halfelven@rivendell.me,Founder,CONNECTED,true,Lord of Rivendell
+Bilbo,Baggins,bilbo.baggins@shire.me,Content Marketing Director,CONNECTED,true,Burglar Emeritus
+Eowyn,Rohan,eowyn.rohan@edoras.me,Account Executive,OPEN_DEAL,true,Shield-maiden
+Faramir,Gondor,faramir.gondor@gondor.me,Engineering Lead,IN_PROGRESS,true,Captain of Gondor
+Theoden,Rohan,theoden.rohan@edoras.me,President,OPEN,true,King of Rohan
+Eomer,Rohan,eomer.rohan@edoras.me,Sales Manager,IN_PROGRESS,true,Third Marshal
+Arwen,Undomiel,arwen.undomiel@rivendell.me,Creative Director,CONNECTED,true,Evenstar
+Peregrin,Took,pippin.took@shire.me,SDR,NEW,true,Guard of the Citadel
+Meriadoc,Brandybuck,merry.brandybuck@shire.me,BDR,NEW,true,Esquire of Rohan
+Tom,Bombadil,tom.bombadil@oldforest.me,Owner,BAD_TIMING,true,Master of the Forest
+Treebeard,Fangorn,treebeard.fangorn@fangorn.me,Customer Service Rep,OPEN,true,Eldest Ent
+Jon,Snow,jon.snow@nightswatch.we,Sales Director,OPEN_DEAL,true,Lord Commander
+Daenerys,Targaryen,daenerys.targaryen@dragonstone.we,Founder,IN_PROGRESS,true,Mother of Dragons
+Tyrion,Lannister,tyrion.lannister@casterly.we,CFO,CONNECTED,true,Hand of the Queen
+Arya,Stark,arya.stark@winterfell.we,UX Designer,IN_PROGRESS,true,Faceless Assassin
+Sansa,Stark,sansa.stark@winterfell.we,Brand Marketing Manager,OPEN_DEAL,true,Lady of Winterfell
+Cersei,Lannister,cersei.lannister@kingslanding.we,President,UNQUALIFIED,true,Queen Regent
+Jaime,Lannister,jaime.lannister@kingsguard.we,Sales Director,ATTEMPTED_TO_CONTACT,true,Kingslayer
+Bran,Stark,bran.stark@winterfell.we,Site Reliability Engineer,NEW,true,Three-Eyed Raven
+Samwell,Tarly,samwell.tarly@citadel.we,Software Developer,OPEN,true,Maester
+Brienne,Tarth,brienne.tarth@tarth.we,Account Executive,IN_PROGRESS,true,Knight of the Seven Kingdoms
+Aslan,Lion,aslan@cair.narnia,Founder,CONNECTED,true,The Great Lion
+Lucy,Pevensie,lucy.pevensie@cair.narnia,Customer Success Lead,CONNECTED,true,Queen Lucy the Valiant
+Edmund,Pevensie,edmund.pevensie@cair.narnia,Sales Manager,IN_PROGRESS,true,King Edmund the Just
+Peter,Pevensie,peter.pevensie@cair.narnia,President,CONNECTED,true,High King Peter
+Susan,Pevensie,susan.pevensie@cair.narnia,Marketing Director,BAD_TIMING,true,Queen Susan the Gentle
+Rincewind,Wizzard,rincewind@unseen.disc,Software Engineer,BAD_TIMING,true,Wizzard
+Esmerelda,Weatherwax,granny.weatherwax@lancre.disc,Founder,CONNECTED,true,Witch of Lancre
+Samuel,Vimes,sam.vimes@ankh.disc,Account Executive,OPEN,true,Commander of the Watch
+Mortimer,Reaper,death@discworld.disc,Customer Service Rep,ATTEMPTED_TO_CONTACT,true,Anthropomorphic Personification
+Twoflower,Tourist,twoflower@counterweight.disc,SDR,NEW,true,Tourist
+Geralt,Rivia,geralt.rivia@kaer.morhen,Account Executive,OPEN_DEAL,true,Witcher of the School of the Wolf
+Yennefer,Vengerberg,yennefer.vengerberg@vengerberg.nl,Brand Marketing Director,IN_PROGRESS,true,Sorceress of Aretuza
+Cirilla,Riannon,ciri.riannon@cintra.nl,SDR,NEW,true,Princess of Cintra
+Kvothe,Kingkiller,kvothe@university.4c,Creative Director,OPEN,true,Arcanist of the Edema Ruh
+Lyra,Belacqua,lyra.belacqua@jordan.ox,UX Designer,NEW,true,Truthteller
+Eragon,Shadeslayer,eragon@varden.al,Engineering Manager,IN_PROGRESS,true,Dragon Rider
+Tiffany,Aching,tiffany.aching@chalk.disc,HR Manager,OPEN,true,Witch of the Chalk
+Rand,alThor,rand.althor@cairhien.wt,Founder,OPEN_DEAL,true,Dragon Reborn
+Vin,Venture,vin.venture@luthadel.sa,Account Executive,IN_PROGRESS,true,Mistborn
+Kelsier,Survivor,kelsier@luthadel.sa,Sales Director,OPEN_DEAL,true,Mistborn Leader
+Polgara,Sorceress,polgara@riva.bk,VP of Customer Success,CONNECTED,true,Sorceress of the West
