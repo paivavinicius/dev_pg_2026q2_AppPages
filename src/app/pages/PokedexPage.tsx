@@ -17,8 +17,8 @@ import POKEMON_OPTIONS from './pokemon.json';
 import { EvolutionChain, type PokemonStats } from './EvolutionChain.tsx';
 
 // `uid` of the serverless function defined in
-// `../functions/private-function-hsmeta.json`.
-const FUNCTION_UID = 'dev_playground_2026_app_function';
+// `../functions/pokemon-family-lookup-hsmeta.json`.
+const FUNCTION_UID = 'pokemon_family_lookup';
 
 type PokemonResult = {
   stages: string[];

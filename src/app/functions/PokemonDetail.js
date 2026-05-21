@@ -6,7 +6,7 @@
  * and strengths derived from each type's damage relations.
  *
  * Invoked from `../pages/PokemonDetailPage.tsx` via:
- *   hubspot.serverless('dev_playground_2026_app_pokemon_detail', {
+ *   hubspot.serverless('pokemon_detail', {
  *     parameters: { name: 'charizard' },
  *   });
  */

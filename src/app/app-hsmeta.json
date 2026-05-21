@@ -1,9 +1,9 @@
 {
-  "uid": "dev_playground_2026_app",
+  "uid": "dev_pg_2026q2_AppPages_app",
   "type": "app",
   "config": {
     "description": "An example to demonstrate how to build a static private app with developer projects.",
-    "name": "dev_playground_2026-App",
+    "name": "dev_pg_2026q2_AppPages-App",
     "distribution": "private",
     "auth": {
       "type": "static",

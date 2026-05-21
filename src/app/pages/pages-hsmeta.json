@@ -1,5 +1,5 @@
 {
-  "uid": "dev_playground_2026_page",
+  "uid": "dev_pg_2026q2_AppPages_page",
   "type": "page",
   "config": {
     "entrypoint": "/app/pages/Pages.tsx"

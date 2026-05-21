@@ -1,5 +1,5 @@
 {
-  "uid": "dev_playground_2026_app_function",
+  "uid": "pokemon_family_lookup",
   "type": "app-function",
   "config": {
     "entrypoint": "/app/functions/PokemonFamilyLookup.js",

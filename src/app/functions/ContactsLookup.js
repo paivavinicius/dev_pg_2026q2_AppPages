@@ -8,7 +8,7 @@
  * `PRIVATE_APP_ACCESS_TOKEN` secret.
  *
  * Invoked from `../pages/TrainerGuidePage.tsx` via:
- *   hubspot.serverless('dev_playground_2026_app_contacts_lookup');
+ *   hubspot.serverless('contacts_lookup');
  */
 exports.main = async () => {
   const token = process.env.PRIVATE_APP_ACCESS_TOKEN;

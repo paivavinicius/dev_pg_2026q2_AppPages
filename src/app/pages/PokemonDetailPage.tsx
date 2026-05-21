@@ -21,7 +21,7 @@ import {
 
 // `uid` of the serverless function defined in
 // `../functions/pokemon-detail-hsmeta.json`.
-const FUNCTION_UID = 'dev_playground_2026_app_pokemon_detail';
+const FUNCTION_UID = 'pokemon_detail';
 
 const ARTWORK_BASE_URL = 'https://img.pokemondb.net/artwork';
 const DETAIL_IMAGE_WIDTH = 450;

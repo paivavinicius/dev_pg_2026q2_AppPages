@@ -17,7 +17,7 @@ import {
 
 // `uid` of the serverless function defined in
 // `../functions/contacts-lookup-hsmeta.json`.
-const CONTACTS_FUNCTION_UID = 'dev_playground_2026_app_contacts_lookup';
+const CONTACTS_FUNCTION_UID = 'contacts_lookup';
 
 const ARTWORK_BASE_URL = 'https://img.pokemondb.net/artwork';
 const RATING_IMAGE_WIDTH = 280;

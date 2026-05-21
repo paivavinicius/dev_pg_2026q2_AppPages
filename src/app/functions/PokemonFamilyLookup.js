@@ -6,8 +6,8 @@
  * the linearized list of evolution stages along with the stats of the
  * selected Pokémon.
  *
- * Invoked from `../pages/HomePage.tsx` via:
- *   hubspot.serverless('dev_playground_2026_app_function', {
+ * Invoked from `../pages/PokedexPage.tsx` via:
+ *   hubspot.serverless('pokemon_family_lookup', {
  *     parameters: { name: 'charmeleon' },
  *   });
  */
