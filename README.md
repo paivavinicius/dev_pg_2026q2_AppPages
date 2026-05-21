@@ -50,23 +50,30 @@ contact into a Pokémon "rating."
    - HubSpot → **Settings → Properties → Contacts → Create property**
    - Internal name: `demo_contact`, Field type: **Single checkbox**, label:
      "Demo Contact"
-   - A CSV file [sample-contacts.csv] (sample-contacts.csv) is available with demo contacts that you can upload to your test portal using the [HubSpot Import Tool](https://knowledge.hubspot.com/import-and-export/import-records-for-a-single-object)
+   - A CSV file [sample-contacts.csv](/sample-contacts.csv) is available with demo contacts that you can upload to your test portal using the [HubSpot Import Tool](https://knowledge.hubspot.com/import-and-export/import-records-for-a-single-object)
    - Alternatively tag a handful of contacts with `Demo Contact = Yes`, and make sure they
      have a **Job title** and **Lead status** set so the search function in
      [src/app/pages/TrainerGuidePage.tsx](src/app/pages/TrainerGuidePage.tsx)
      has something to match against.
 
 5. **Upload and deploy the project** to the account you just authed with:
+
    ```bash
+
    hs project upload
+
    ```
+
    The CLI bundles the project, builds it, and (by default) deploys it.
    On the first upload, the app is also installed in the account.
 
 6. **Open the app in HubSpot.**
   Can be done via the browser or via terminal:
+
    ```bash
+
    hs project open  # Opens the project's page in the HubSpot UI.
+
    ```
    From there click into the app — the **Home** page opens first, with `PageLink` tiles into
    the Pokédex, Catalogue, and Trainer Guide routes.
