@@ -67,7 +67,7 @@ contact into a Pokémon "rating."
    The CLI bundles the project, builds it, and (by default) deploys it.
    On the first upload, the app is also installed in the account.
 
-6. **Open the app in HubSpot.**
+6. **Open the project in HubSpot.**
   Can be done via the browser or via terminal:
 
    ```bash
@@ -75,35 +75,38 @@ contact into a Pokémon "rating."
    hs project open  # Opens the project's page in the HubSpot UI.
 
    ```
-   From there click into the app — the **Home** page opens first, with `PageLink` tiles into
-   the Pokédex, Catalogue, and Trainer Guide routes.
+   From there click into the app — the **Overview** page opens first, with **Overview, Auth and Distribution** tabs.
 
-7. **(Optional) Iterate locally with hot-reload:**
+7. **Install the App.**
+   To initialise the app in your portal you first need to install it.
+   - Select the **Distribution** tab. You will see the status of the app in your portal.
+   - Click the **Install Now** button beside your account.
+   - You will be brought to an app verification page. Check the checkbox and click **Connect App**.
+
+8. **(Optional) You can make updates locally while rendering the page:**
    ```bash
    hs project dev
    ```
    While that's running, UI extensions show a "Developing locally" tag in
-   HubSpot, and saving JSX/TSX files re-renders the page immediately. No
-   re-upload required for UI changes; you still need `hs project upload`
-   after editing a serverless function or any `-hsmeta.json` config file.
+   HubSpot, and saving files locally re-renders the page immediately. You still need `hs project upload`
+   after editing to update the project in your portal. See the [hs project dev documents](https://developers.hubspot.com/docs/developer-tooling/local-development/hubspot-cli/project-commands#start-a-local-development-server) for more.
 
 ## HubSpot project features and where they live
 
 The project follows the standard
-[2026.03 directory layout](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app):
+[2026.03 directory layout](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app) for private apps:
 
 | Feature                       | What it does                                                                                       | Where it lives                                                                                                                    |
 | ----------------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | **Project config**            | Declares the project name, source dir, and platform version.                                       | [`hsproject.json`](hsproject.json)                                                                                                |
-| **App component**             | The private app: distribution, auth type, required scopes, and allowed URLs for `hubspot.fetch` and images. | [`src/app/app-hsmeta.json`](src/app/app-hsmeta.json)                                                                              |
-| **App pages extension**       | A React multi-page experience inside HubSpot, with a client-side router, breadcrumbs, and `PageLink` in-app navigation. | [`src/app/pages/pages-hsmeta.json`](src/app/pages/pages-hsmeta.json) (config), [`src/app/pages/Pages.tsx`](src/app/pages/Pages.tsx) (router entry) |
+| **App component**             | The private app: distribution, auth type, required scopes, and allowed URLs for `hubspot.fetch` and image URLs. | [`src/app/app-hsmeta.json`](src/app/app-hsmeta.json)                                                                              |
+| **App pages extension**       | A React multi-page resource inside HubSpot, with in-app navigation. | [`src/app/pages/pages-hsmeta.json`](src/app/pages/pages-hsmeta.json) (config), [`src/app/pages/Pages.tsx`](src/app/pages/Pages.tsx) (page router) |
 | **Page components**           | One file per route, plus a shared `EvolutionChain` component and the static `pokemon.json` list.   | [`src/app/pages/`](src/app/pages/)                                                                                                |
-| **Serverless functions**      | Server-side handlers invoked via `hubspot.serverless(uid, …)` from the pages. Each function has a JS entrypoint and a `*-hsmeta.json` config that defines its `uid`. | [`src/app/functions/`](src/app/functions/)                                                                                        |
-| **Local proxy (per-dev)**     | Optional `local.json` next to `app-hsmeta.json` that proxies `hubspot.fetch` calls to a localhost backend during `hs project dev`. | Not committed — see [CLAUDE.md](CLAUDE.md#local-proxy-configuration-localjson)                                                    |
+| **Serverless functions**      | Server-side handlers invoked via `hubspot.serverless` from the pages. Each function has a JS entrypoint and a `*-hsmeta.json` config that defines its `uid`. | [`src/app/functions/`](src/app/functions/)                                                                                        |
 
 ### App pages in this repo
 
-All routes are wired in [src/app/pages/Pages.tsx](src/app/pages/Pages.tsx).
+All routes are in [src/app/pages/Pages.tsx](src/app/pages/Pages.tsx).
 
 | Route               | Component                                                         | What it shows                                                                                                                                  |
 | ------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -116,18 +119,14 @@ All routes are wired in [src/app/pages/Pages.tsx](src/app/pages/Pages.tsx).
 
 ### Serverless functions in this repo
 
-Each function pairs a JS entrypoint with an `*-hsmeta.json` config that
-defines the unique `uid` callers reference via `hubspot.serverless(uid)`.
-
 | Function                                                                 | `uid`                                              | Purpose                                                                                                          |
 | ------------------------------------------------------------------------ | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | [PokemonFamilyLookup.js](src/app/functions/PokemonFamilyLookup.js)       | `pokemon_family_lookup`                            | Fetches a Pokémon's evolution chain and basic stats from PokéAPI. Called by `PokedexPage`.                       |
 | [PokemonDetail.js](src/app/functions/PokemonDetail.js)                   | `pokemon_detail`                                   | Fetches a Pokémon's full profile (types, weaknesses, moves) from PokéAPI. Called by `PokemonDetailPage`.         |
 | [ContactsLookup.js](src/app/functions/ContactsLookup.js)                 | `contacts_lookup`                                  | Reads CRM contacts marked `demo_contact = true` via the HubSpot CRM v3 API, using the auto-injected `PRIVATE_APP_ACCESS_TOKEN` secret. Called by `TrainerGuidePage`. |
 
-`hubspot.fetch` from a page is for calling *your* backends (HubSpot signs
-the request but does **not** attach a HubSpot auth token). Calls into
-HubSpot's own CRM API therefore happen inside serverless functions, where
+`hubspot.fetch` is used for calling the backend. Calls into
+HubSpot's own CRM API can happen inside serverless functions, where
 the app's installed access token is available as `process.env.PRIVATE_APP_ACCESS_TOKEN`.
 
 ## Useful commands
@@ -135,22 +134,10 @@ the app's installed access token is available as `process.env.PRIVATE_APP_ACCESS
 | Command                | What it does                                                              |
 | ---------------------- | ------------------------------------------------------------------------- |
 | `hs project upload`    | Bundle, build, and deploy the project to the connected portal.            |
-| `hs project deploy`    | Promote a previously uploaded build.                                      |
-| `hs project dev`       | Local dev server with hot-reload for UI extensions.                       |
+| `hs project deploy`    | Deploy a previously uploaded build.                                      |
+| `hs project dev`       | Local dev server to make inline edits to UI extensions.                       |
 | `hs project list-builds` | List recent builds for the project.                                     |
 | `hs project logs`      | Stream logs for the deployed serverless functions.                        |
 | `hs project open`      | Open the project's page in the HubSpot UI in your default browser.        |
-| `hs account use`       | Switch which portal subsequent `hs project …` commands target.            |
 
-## Troubleshooting
-
-- **Trainer Guide says "Could not load contacts — HTTP 401":** the app isn't
-  installed in the portal `hs` is pointed at, or scopes were updated since
-  the last install. Re-run `hs project upload` and reinstall / re-authorize
-  the app in HubSpot.
-- **Dropdown is empty:** create the `demo_contact` property (see step 4)
-  and tag some contacts with it. The lookup uses
-  `POST /crm/v3/objects/contacts/search` with `demo_contact = "true"`.
-- **Stuck on "Developing locally" tag in HubSpot:** that's expected while
-  `hs project dev` is running. Stop the dev server to return to the deployed
-  build.
+For more on HubSpot CLI commands see: [HubSpot CLI commands overview](https://developers.hubspot.com/docs/developer-tooling/local-development/hubspot-cli/reference#interacting-with-the-developer-file-system)
