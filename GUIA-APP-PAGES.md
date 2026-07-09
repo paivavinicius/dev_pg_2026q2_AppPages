@@ -169,9 +169,61 @@ fetch quando o param muda (e flag `cancelled` no cleanup para evitar setState ó
   → `user.firstName` etc. ([HomePage.tsx](src/app/pages/HomePage.tsx)).
 - CRM components (`@hubspot/ui-extensions/crm`) existem para cards, mas não em settings.
 
-## 6. Dados: as três vias
+## 6. O SDK: contexto, actions, hooks e utilitários
 
-### 6.1 `hubspot.serverless(uid, { parameters })` — via preferida
+Referência: [UI Extensions SDK](https://developers.hubspot.com/docs/apps/developer-platform/add-features/ui-extensions/ui-extensions-sdk/overview).
+
+### Registro e contexto
+- `hubspot.extend(({ context, actions }) => <Component />)` — o callback recebe
+  `context` (usuário autenticado, conta, localização da extensão) e `actions`.
+  Nas App Pages usamos a forma tipada `hubspot.extend<'pages'>`.
+- Alternativa via hooks (preferida dentro de sub-componentes):
+  `useExtensionContext()`, `useExtensionActions()`, ou `useExtensionApi()` (os dois juntos).
+
+### Actions universais (todos os extension points)
+
+| Action | Faz |
+|---|---|
+| `addAlert` | exibe banner de alerta para o usuário |
+| `reloadPage` | recarrega a página atual |
+| `copyTextToClipboard` | copia texto para o clipboard |
+| `openIframeModal` | abre um iframe em modal (origem precisa estar em `permittedUrls.iframe`) |
+| `closeOverlay` | fecha overlay/modal aberto |
+
+Actions específicas de CRM (só em `crm.record.tab`, `crm.record.sidebar`,
+`crm.preview`, `helpdesk.sidebar` — ou seja, **cards**, não app pages):
+`fetchCrmObjectProperties`, `refreshObjectProperties`, `onCrmPropertiesUpdate`.
+
+### Hooks
+
+| Hook (de `@hubspot/ui-extensions`) | Uso |
+|---|---|
+| `useExtensionApi` | contexto + actions num hook só |
+| `useExtensionContext` | dados do usuário/conta/local da extensão |
+| `useExtensionActions` | as actions acima |
+| `useCrmSearch` | busca registros do CRM por query ou filtros estruturados |
+| `useDebounce` | debounce de valores que mudam rápido (ex.: campo de busca) |
+
+De `@hubspot/ui-extensions/crm` (contexto de registro — cards): `useCrmProperties`,
+`useAssociations`. Não usar em app pages/settings.
+
+Nota: os hooks do SDK já lidam com arrays/objetos inline — não é preciso memoizar
+argumentos com `useMemo`.
+
+### Utilitários e DX
+- `formatCrmProperties` — aplica a formatação de exibição da HubSpot a valores
+  crus de propriedades (vindos de fetch/serverless).
+- `logger.info|debug|warn|error('msg')` — logs visíveis no painel do app na HubSpot
+  (e no painel local com `hs project dev`).
+- Testes: módulo `@hubspot/ui-extensions/testing` (render de componentes, query da
+  árvore, mock de contexto/actions).
+- Lint: `@hubspot/eslint-config-ui-extensions` pega APIs de browser inválidas.
+- TypeScript: no `tsconfig.json` use `"lib": ["ES2020", "WebWorker"]` para excluir
+  os tipos do DOM (que não existem no sandbox) — é o que este repo faz.
+
+## 7. Dados: as três vias
+
+### 7.1 `hubspot.serverless(uid, { parameters })` — via preferida
 Chama uma app-function do próprio projeto pelo **uid** do hsmeta:
 
 ```tsx
@@ -180,7 +232,7 @@ const data = await hubspot.serverless('pokemon_family_lookup', {
 });
 ```
 
-### 6.2 `hubspot.fetch(url)` — chamada direta do front
+### 7.2 `hubspot.fetch(url)` — chamada direta do front
 - Só URLs **HTTPS absolutas** presentes em `permittedUrls.fetch` (nunca localhost/relativa).
 - Limites: payload 1 MB por direção; timeout 15 s (máx. 120 s); 20 requisições
   concorrentes por app/conta; único header custom permitido é `Authorization`.
@@ -188,7 +240,7 @@ const data = await hubspot.serverless('pokemon_family_lookup', {
 - Dev local: proxy via `local.json` ao lado do app-hsmeta
   (`{ "proxy": { "https://api.exemplo.com": "http://localhost:8080" } }` — sem paths).
 
-### 6.3 Serverless functions — backend dentro da HubSpot
+### 7.3 Serverless functions — backend dentro da HubSpot
 Formato ([ContactsLookup.js](src/app/functions/ContactsLookup.js)):
 
 ```js
@@ -214,7 +266,7 @@ exports.main = async (context) => {
 - O token do app instalado (`PRIVATE_APP_ACCESS_TOKEN`) só existe **na function**,
   nunca no front — é assim que se fala com a API do CRM com os scopes do app.
 
-## 7. Fluxo de trabalho (do zero ao ar)
+## 8. Fluxo de trabalho (do zero ao ar)
 
 ```bash
 # 1. Autenticar no portal alvo (demo letsflow — ID em NOTAS-LOCAIS.md)
@@ -245,7 +297,7 @@ Para criar um projeto novo do zero: `hs project create` (interativo) e depois
 `hs project add` para adicionar features (pages, functions, cards…). Exemplos
 oficiais por versão de plataforma: [hubspot-project-components](https://github.com/HubSpot/hubspot-project-components).
 
-## 8. Checklist para um novo app com App Pages
+## 9. Checklist para um novo app com App Pages
 
 1. `hsproject.json` com `platformVersion: "2026.03"` e `srcDir: "src"`.
 2. `src/app/app-hsmeta.json`: nome, `distribution`, scopes mínimos, `permittedUrls`
@@ -260,7 +312,7 @@ oficiais por versão de plataforma: [hubspot-project-components](https://github.
 8. `hs project upload` → instalar app na aba Distribution → testar → `hs project dev`
    para iterar.
 
-## 9. Pegadinhas conhecidas
+## 10. Pegadinhas conhecidas
 
 - **Esquecer de instalar o app** após o primeiro upload → functions sem token.
 - **URL fora de `permittedUrls`** → fetch/imagem silenciosamente bloqueados.
