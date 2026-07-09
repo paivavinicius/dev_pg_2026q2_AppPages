@@ -18,6 +18,8 @@ e [App Pages](https://developers.hubspot.com/docs/apps/developer-platform/add-fe
   com **múltiplas rotas, navegação interna, breadcrumbs e ações de header**.
 - Substituem o antigo "app home page". São React + SDK `@hubspot/ui-extensions`,
   rodando em sandbox seguro (sem `window`, sem `window.fetch`, sem CSS/`style` livre).
+- Acesso do usuário: dropdown do Marketplace (apps recentes) ou URL direta
+  `https://app.hubspot.com/app/{HubID}/{appId}`.
 - Outros extension points da mesma família: **app cards** (`crm.record.tab`,
   `crm.record.sidebar`, `crm.preview`, `helpdesk.sidebar`) e **settings pages**.
   O conhecimento deste guia (componentes, fetch, serverless) vale para todos.
@@ -56,6 +58,22 @@ Regras dos `-hsmeta.json` (valem para qualquer componente):
 - Componentes devem ficar nos diretórios canônicos (`app/pages`, `app/functions`,
   `app/cards`…), **sem subdiretórios aninhados** para o hsmeta.
 - Só existe **um** componente `app`, **um** `settings`, **um** `webhooks` por projeto.
+
+### As duas variantes do componente `page`: app pages × app home page
+
+O mesmo `type: "page"` cobre dois extension points diferentes — o campo
+`config.location` é o que distingue:
+
+| | **App pages** (novo, use este) | **App home page** (antigo, ainda suportado) |
+|---|---|---|
+| hsmeta | `{ "uid": "…", "type": "page", "config": { "entrypoint": "/app/pages/Pages.tsx" } }` | igual, mas com `"location": "home"` no `config` |
+| Registro | `hubspot.extend<'pages'>` | `hubspot.extend<'home'>(({ context }) => …)` |
+| Rotas | múltiplas, com `:params` e navegação interna | página única, sem roteador |
+| Header | `PageHeader` de `@hubspot/ui-extensions/pages` | `HeaderActions` + `PrimaryHeaderActionButton` (laranja, só 1) + `SecondaryHeaderActionButton` (dropdown, vários) de `@hubspot/ui-extensions/pages/home` |
+| Requisito extra | — | CLI 8.8+ e `@hubspot/ui-extensions` 0.10+ para header actions |
+
+Para apps novos, prefira sempre **app pages** — roteamento e passagem de
+parâmetros entre páginas só existem nele.
 
 ### app-hsmeta.json (exemplo mínimo deste repo)
 
@@ -286,7 +304,9 @@ hs project open            # → app → aba Distribution → "Install Now" → 
 
 # 5. Iterar com hot reload (páginas mostram tag "Developing locally")
 hs project dev             # edits em .tsx re-renderizam na hora
-#   OBS: hs project dev NÃO substitui o upload — rode `hs project upload` pra persistir
+#   OBS 1: hs project dev NÃO substitui o upload — rode `hs project upload` pra persistir
+#   OBS 2: mudanças em *-hsmeta.json ou package.json exigem REINICIAR o dev server
+#          (hot reload só cobre os arquivos React)
 
 # 6. Depurar
 hs project logs            # logs das serverless functions
